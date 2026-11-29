@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Write OPENROUTER_API_KEY
+        run: echo {{ secrets.OPENROUTER_API_KEY }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
