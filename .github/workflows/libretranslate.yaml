@@ -32,4 +32,4 @@ jobs:
       - name: Get MP3 file
         run: ls -la en_m1.mp3
       - name: Send to Telegram
-        run: curl -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendAudio" -F "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" -F "audio=@./en_m1.mp3" -F "caption=${{ inputs.QUERY }}"   
+        run: curl -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendAudio" -F "chat_id=${{ secrets.TELEGRAM_CHATID }}" -F "audio=@./en_m1.mp3" -F "caption=${{ inputs.QUERY }}"   
