@@ -23,3 +23,5 @@ jobs:
           curl -sSL -X 'POST'   'http://localhost:5000/translate'   -H 'accept: application/json'   -H 'Content-Type: application/x-www-form-urlencoded'   -d 'q=${{ inputs.QUERY }}&source=en&target=pt&format=text&alternatives=1&api_key=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' | jq '.translatedText'
       - name: Install espeak
         run: sudo apt -y update && sudo apt -y install espeak-ng
+      - name: espeak-ng "Hello world"
+        run: espeak-ng -v "en+m1" -w output.wav "Hello world"
