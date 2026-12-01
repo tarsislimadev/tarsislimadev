@@ -1,0 +1,7 @@
+# From NewsAPI to Telegram API
+
+# Get News saved in SQLite
+# For each news in SQLite
+## Get news from SQLite
+## Send news to Telegram
+## Wait 2 seconds
