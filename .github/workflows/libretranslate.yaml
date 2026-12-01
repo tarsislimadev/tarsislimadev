@@ -21,9 +21,15 @@ jobs:
       - name: Translate query
         run: |
           curl -sSL -X 'POST'   'http://localhost:5000/translate'   -H 'accept: application/json'   -H 'Content-Type: application/x-www-form-urlencoded'   -d 'q=${{ inputs.QUERY }}&source=en&target=pt&format=text&alternatives=1&api_key=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' | jq '.translatedText'
-      - name: Install espeak
-        run: sudo apt -y update && sudo apt -y install espeak-ng
-      - name: espeak-ng "Hello world"
-        run: espeak-ng -v "en+m1" -w output.wav "Hello world"
-      - name: List files
-        run: ls -la output.wav
+      - name: Install espeak and ffmpeg
+        run: sudo apt -y update && sudo apt -y install espeak-ng ffmpeg
+      - name: espeak-ng ${{ inputs.QUERY }}
+        run: espeak-ng -v "en+m1" -w en_m1.wav ${{ inputs.QUERY }}
+      - name: Get wav file
+        run: ls -la en_m1.wav
+      - name: Convert into MP3
+        run: ffmpeg -i en_m1.wav en_m1.mp3
+      - name: Get MP3 file
+        run: ls -la en_m1.mp3
+      - name: Send to Telegram
+        run: curl -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendAudio" -F "chat_id=${TELEGRAM_CHAT_ID}" -F "audio=@./en_m1.mp3" -F "caption=${{ inputs.QUERY }}"   
