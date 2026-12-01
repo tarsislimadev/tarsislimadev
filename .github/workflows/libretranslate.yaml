@@ -5,7 +5,7 @@ on:
     inputs:
       QUERY:
         required: true
-        description: Query to translate
+        description: text (en -> pt)
 
 jobs:
   build:
