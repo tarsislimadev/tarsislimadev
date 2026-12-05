@@ -9,12 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
-      - name: Install dependencies
-        run: npm install
-      - name: Run script
-        run: node openrouter.js
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Send message
+        run: node ./openrouter.js
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
