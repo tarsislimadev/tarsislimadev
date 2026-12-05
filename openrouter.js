@@ -8,9 +8,9 @@ const run = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'openrouter/free',
+      model: 'particle-ai/particle-1:free',
       messages: [
-        { role: 'system', content: 'You are a intelligent young student.' },
+        // { role: 'system', content: 'You are a intelligent young student.' },
         { role: 'user', content: 'Concursos Públicos em Rio Claro SP' },
       ],
     }),
@@ -21,7 +21,7 @@ const run = async () => {
   }
 
   const data = await response.json();
-  const content = data.choices[0].message.content;
+  const content = data.choices[0].message.content.replace('**', '');
   console.log('Message content', content);
   await sendMessage(content);
 }
