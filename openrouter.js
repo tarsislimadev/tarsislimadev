@@ -1,5 +1,7 @@
 import { sendMessage } from './send-message.js';
 
+const model = 'particle-ai/particle-1:free';
+
 const run = async () => {
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
@@ -8,7 +10,7 @@ const run = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'particle-ai/particle-1:free',
+      model,
       messages: [
         // { role: 'system', content: 'You are a intelligent young student.' },
         { role: 'user', content: 'Concursos Públicos em Rio Claro SP' },
@@ -21,8 +23,10 @@ const run = async () => {
   }
 
   const data = await response.json();
-  const content = data.choices[0].message.content.replace('**', '');
-  console.log('Message content', content);
+  const content = data.choices[0].message.content;
+  console.log('Message content', `${model}
+
+${content}`);
   await sendMessage(content);
 }
 
