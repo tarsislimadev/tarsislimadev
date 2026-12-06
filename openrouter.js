@@ -12,7 +12,6 @@ const run = async () => {
     body: JSON.stringify({
       model,
       messages: [
-        // { role: 'system', content: 'You are a intelligent young student.' },
         { role: 'user', content: 'Concursos Públicos em Rio Claro SP' },
       ],
     }),
@@ -24,10 +23,9 @@ const run = async () => {
 
   const data = await response.json();
   const content = data.choices[0].message.content;
-  console.log('Message content', `${model}
+  await sendMessage(`${model}
 
-${content}`);
-  await sendMessage(content);
+${content.replaceAll('**', '')}`);
 }
 
 run();
