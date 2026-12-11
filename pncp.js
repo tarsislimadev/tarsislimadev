@@ -1,0 +1,13 @@
+// From PNCP to Telegram API
+
+import { sendMessage } from './send-message.js';
+
+const getDate = (interval = 0) => (new Date(new Date() - interval)).toISOString().split('T')[0].replaceAll('-', '')
+const dataFinal = getDate()
+const dataInicial = getDate(1000*60*60*24*3)
+
+fetch(`https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=${dataInicial}&dataFinal=${dataFinal}&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50`)
+  .then((response) => response.json())
+  .then((data) => `${data.data[0].objetoCompra}\n${data.data[0].unidadeOrgao.nomeUnidade}\nR\$ ${+data.data[0].valorTotalEstimado}`)
+  .then((message) => sendMessage(message))
+  .catch((error) => console.error("Error fetching news:", error));
