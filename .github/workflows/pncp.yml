@@ -3,7 +3,7 @@ name: From PNCP to Telegram
 on:
   workflow_dispatch:
   schedule:
-    - cron: '22 */4 * * *'
+    - cron: '22 * * * *'
 
 jobs:
   build:
