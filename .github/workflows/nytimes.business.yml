@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm ci
       - name: Send messages
         run: node ./nytimes.business.js
         env:
