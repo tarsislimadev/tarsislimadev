@@ -6,6 +6,6 @@ fetch('https://rss.nytimes.com/services/xml/rss/nyt/Business.xml')
   .then((xml) => parser.toJson(xml))
   .then((json) => JSON.parse(json))
   .then((json) => json['rss'])
-  .then((rss) => console.log({ rss }))
+  .then((rss) => console.log(rss['channel']['item'][0]))
   // .then((json) => sendMessage(json))
   .catch((error) => console.error("Error fetching news:", error));
