@@ -23,9 +23,7 @@ const run = async () => {
 
   const data = await response.json();
   const content = data.choices[0].message.content;
-  await sendMessage(`${model}
-
-${content.replaceAll('**', '')}`);
+  await sendMessage([model, '', content].join('\n\n'));
 }
 
 run();
