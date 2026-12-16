@@ -2,8 +2,8 @@ name: Top Headlines on Telegram
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '20 */4 * * *'
+  # schedule:
+    # - cron: '20 */4 * * *'
 
 jobs:
   build:
