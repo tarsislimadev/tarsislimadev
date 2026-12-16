@@ -1,6 +1,6 @@
 import { sendMessage } from './send-message.js';
 
-const model = 'particle-ai/particle-1:free';
+const model = 'openrouter/free';
 
 const run = async () => {
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
