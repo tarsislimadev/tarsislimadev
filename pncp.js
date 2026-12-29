@@ -8,4 +8,5 @@ const dataInicial = getDate(1000*60*60*24*3)
 
 fetch(`https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=${dataInicial}&dataFinal=${dataFinal}&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50`)
   .then((response) => response.json())
+  .then(({ data }) =>  data.data = data)
   .then(console.log)
