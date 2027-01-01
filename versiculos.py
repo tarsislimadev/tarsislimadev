@@ -7,7 +7,7 @@ import os
 
 client = OpenAI(
   base_url = "https://integrate.api.nvidia.com/v1",
-  api_key = os.getenv("NVIDIA_APIKEY"),
+  api_key = os.getenv("NVIDIA_API_KEY"),
 )
 
 class CalendarEvent(BaseModel):
