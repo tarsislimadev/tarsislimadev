@@ -10,20 +10,20 @@ client = OpenAI(
   api_key = os.getenv("NVIDIA_API_KEY"),
 )
 
-class CalendarEvent(BaseModel):
-  name: str
-  date: str
-  participants: list[str]
+class VersiculoTexto(BaseModel):
+  verso: str
+  texto_completo: str
+  referencias: list[str]
 
 response = client.responses.parse(
   model="nvidia/nemotron-3.5-super-vl-120b-a12b",
   input=[
       {
         "role": "user",
-        "content": "Alice and Bob are going to a science fair on Friday.",
+        "content": "Qual são os versículos do dia?",
       },
     ],
-  text_format=CalendarEvent,
+  text_format=VersiculoTexto,
 )
 
 print(response.output_parsed)
