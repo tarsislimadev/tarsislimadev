@@ -20,7 +20,9 @@ class VersiculosLista(BaseModel):
   versos: list[VersiculoTexto]
 
 today=str(datetime.date.today())
+print(f'today: {today}')
 content = f'Hoje é dia {today}. Não existe um único “versículo do dia” válido para todo mundo. Procure versículos em aplicativos, como: YouVersion, Bible.com, Bíblia Online, lecionário católico, devocionais evangélicos. Selecione os versículos do dia de hoje. Encontre muitos. Encontre varios. Encontre todos.'
+print(f'content: {content}')
 
 response = client.responses.parse(
   model="nvidia/nemotron-3.5-super-vl-120b-a12b",
