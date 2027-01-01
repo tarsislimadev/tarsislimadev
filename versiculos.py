@@ -30,4 +30,4 @@ response = client.responses.parse(
 
 # print("\n".join(str(x.verso) for x in response.output_parsed.versos))
 
-print(verso for verso in response.output_parsed.versos)
+print(str(list(verso for verso in response.output_parsed.versos)))
