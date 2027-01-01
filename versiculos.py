@@ -3,6 +3,7 @@
 
 from openai import OpenAI
 from pydantic import BaseModel
+import datetime
 import os
 
 client = OpenAI(
@@ -18,16 +19,12 @@ class VersiculoTexto(BaseModel):
 class VersiculosLista(BaseModel):
   versos: list[VersiculoTexto]
 
-content = f'Hoje é dia {}. Não existe um único “versículo do dia” válido para todo mundo. Procure versículos em aplicativos, como: YouVersion, Bible.com, Bíblia Online, lecionário católico, devocionais evangélicos. Selecione os versículos do dia de hoje.'
+today=str(datetime.date.today())
+content = f'Hoje é dia {today}. Não existe um único “versículo do dia” válido para todo mundo. Procure versículos em aplicativos, como: YouVersion, Bible.com, Bíblia Online, lecionário católico, devocionais evangélicos. Selecione os versículos do dia de hoje.'
 
 response = client.responses.parse(
   model="nvidia/nemotron-3.5-super-vl-120b-a12b",
-  input=[
-      {
-        "role": "user",
-        "content": content, # "Qual são os versículos do dia?",
-      },
-    ],
+  input=[ { "role": "user", "content": content }, ],
   text_format=VersiculosLista,
 )
 
