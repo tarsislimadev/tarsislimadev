@@ -5,11 +5,9 @@ from openai import OpenAI
 from pydantic import BaseModel
 import os
 
-apikey =  os.getenv("NVIDIA_APIKEY")
-
 client = OpenAI(
   base_url = "https://integrate.api.nvidia.com/v1",
-  api_key = api_key,
+  api_key = os.getenv("NVIDIA_APIKEY"),
 )
 
 class CalendarEvent(BaseModel):
