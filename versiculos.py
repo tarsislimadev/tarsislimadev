@@ -15,12 +15,14 @@ class VersiculoTexto(BaseModel):
   texto_completo: str
   referencias: list[str]
 
+content = f'Hoje é dia {}. Não existe um único “versículo do dia” válido para todo mundo. Procure versículos em aplicativos, como: YouVersion, Bible.com, Bíblia Online, lecionário católico, devocionais evangélicos. Selecione os versículos do dia de hoje.'
+
 response = client.responses.parse(
   model="nvidia/nemotron-3.5-super-vl-120b-a12b",
   input=[
       {
         "role": "user",
-        "content": "Qual são os versículos do dia?",
+        "content": content, # "Qual são os versículos do dia?",
       },
     ],
   text_format=VersiculoTexto,
