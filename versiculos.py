@@ -28,4 +28,4 @@ response = client.responses.parse(
   text_format=VersiculosLista,
 )
 
-print(response.output_parsed)
+print("\n".join(str(x.verso) for x in response.output_parsed.versos))
